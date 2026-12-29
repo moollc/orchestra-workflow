@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Multi-agent build orchestra</title>
+  <title>Multi-seat build orchestra</title>
   <style>
     :root { --mono: ui-monospace, "SF Mono", Menlo, Consolas, monospace; }
     * { box-sizing: border-box; }
@@ -172,7 +172,7 @@
 </head>
 <body>
   <div class="page">
-    <h1>Multi-agent build orchestra</h1>
+    <h1>Multi-seat build orchestra</h1>
     <p class="byline">by moo</p>
     <p class="sub">
       Map for work with one human owner, one lead and specialist seats, run
@@ -206,17 +206,17 @@
       <div class="row">
         <div class="node">
           <div class="role">Precision coder</div>
-          <div class="model">Composer 2.5 (Cursor Agent)</div>
+          <div class="model">a precise coding model</div>
           <p class="blurb">Surgical patches in one large or fragile file. Exact follow-through. Prefer for "replace this block, touch nothing else."</p>
         </div>
         <div class="node">
           <div class="role">Second builder</div>
-          <div class="model">Claude Sonnet 5, medium</div>
+          <div class="model">a second builder model, medium</div>
           <p class="blurb">Well-specified work in a separate file tree. Batch edits, data rows, self-contained modules. Runs parallel to Precision without collision.</p>
         </div>
         <div class="node">
           <div class="role">Survey / research</div>
-          <div class="model">Grok 4.5, medium</div>
+          <div class="model">a research model, medium</div>
           <p class="blurb">Finds what is missing. Sourcing with citations. Brief it to return "unknown" when evidence is thin, and it will.</p>
         </div>
       </div>
@@ -224,7 +224,7 @@
       <div class="row">
         <div class="node full">
           <div class="role">Verify on disk</div>
-          <div class="model">Lead, independent of the agent's self-report</div>
+          <div class="model">Lead, independent of the assistant's self-report</div>
           <p class="blurb">Read the file, run a checker script, count what should not have changed. Do not accept a summary as evidence.</p>
         </div>
       </div>
@@ -250,51 +250,51 @@
       <tbody>
         <tr>
           <td>Lead</td>
-          <td>Claude Opus 5 or Grok 4.5</td>
-          <td><span class="mono">claude-opus-5</span> / <span class="mono">grok-4.5</span></td>
+          <td>a lead model</td>
+          <td>lead model id</td>
           <td>high for design and review</td>
           <td>briefs, review, verification, the written record</td>
         </tr>
         <tr>
           <td>Precision coder</td>
-          <td>Composer 2.5</td>
-          <td>Cursor Agent (Standard or Fast tier)</td>
+          <td>a precise coding model</td>
+          <td>a precise coding assistant</td>
           <td>auto calibration; Fast is same model, higher cost per token</td>
-          <td>exact edits in a monolith or fragile file, multi-file agent loops</td>
+          <td>exact edits in a monolith or fragile file, multi-file assistant loops</td>
         </tr>
         <tr>
           <td>Second builder</td>
-          <td>Claude Sonnet 5</td>
-          <td><span class="mono">claude-sonnet-5</span> (Claude Code)</td>
+          <td>a second builder model</td>
+          <td>second builder model id</td>
           <td>low / medium / high / xhigh; medium fits spec'd work</td>
           <td>batch edits, data rows, modules in a separate tree</td>
         </tr>
         <tr>
           <td>Survey / research</td>
-          <td>Grok 4.5</td>
-          <td><span class="mono">grok-4.5</span> (Grok CLI)</td>
+          <td>a research model</td>
+          <td>research model id</td>
           <td>medium default; raise for hard sourcing</td>
           <td>gap-finding, cited research, honest "unknown" answers</td>
         </tr>
         <tr>
           <td>Cheap bulk</td>
-          <td>Haiku 4.5 or an open-weight model</td>
-          <td><span class="mono">claude-haiku-4-5</span>, <span class="mono">gpt-oss-120b</span></td>
-          <td>GPT-OSS: <span class="mono">Reasoning: low | medium | high</span></td>
-          <td>mechanical tries under a locked brief. GPT-OSS at low is trash at
+          <td>a small model or an open-weight model</td>
+          <td>a small model, an open-weight model</td>
+          <td>open-weight model: <span class="mono">Reasoning: low | medium | high</span></td>
+          <td>mechanical tries under a locked brief. the open-weight model at low is weak at
           coding unless the brief is extremely specific. Use it only under a
           locked brief with independent verify</td>
         </tr>
         <tr>
           <td>Alt research</td>
-          <td>Gemini 3.x</td>
-          <td><span class="mono">gemini-3.1-pro</span>, <span class="mono">gemini-3.6-flash</span></td>
+          <td>a multimodal model</td>
+          <td>multimodal model ids</td>
           <td>Flash for volume, Pro for depth</td>
           <td>multimodal, fast drafts, secondary research; quota burns fast</td>
         </tr>
         <tr>
-          <td>Alt long-agent</td>
-          <td>Kimi (Moonshot)</td>
+          <td>Alt long session</td>
+          <td>another long-session model</td>
           <td><span class="mono">kimi-k2.7-code</span>, <span class="mono">kimi-k3</span></td>
           <td>K3 low / high / max; code SKUs often always-on thinking</td>
           <td>long-horizon coding, open-weight path</td>
@@ -328,7 +328,7 @@
       a disposable file keeps a bad pass out of the product tree.
     </p>
     <p>
-      This suits agents better than editing in place. A scaffold is one
+      This suits assistants better than editing in place. A scaffold is one
       self-contained file with no surrounding code to break, so a cheaper seat
       can take it and a bad result is thrown away rather than reverted.
     </p>
@@ -404,7 +404,7 @@
     <p>
       Both give you a separate place on disk. A branch does not. Branches share
       one working directory, so switching changes the files under you and
-      half-done work has to be stashed first. Two agents sharing one working
+      half-done work has to be stashed first. Two assistants sharing one working
       directory will collide. Give each its own.
     </p>
     <table>
@@ -443,13 +443,13 @@
 
     <h2>5. Territory</h2>
     <p>
-      Two agents editing the same file at once will screw each other over and
+      Two assistants editing the same file at once will screw each other over and
       the loser is usually silent about it. <strong>Split work by file, not by
       kind of work.</strong>
     </p>
     <table>
       <thead>
-        <tr><th>Agent</th><th>Owns</th><th>Why</th></tr>
+        <tr><th>Assistant</th><th>Owns</th><th>Why</th></tr>
       </thead>
       <tbody>
         <tr>
@@ -486,18 +486,18 @@
       <tbody>
         <tr>
           <td>See the roster</td>
-          <td>Which agents exist, what each is working in and whether one is
+          <td>Which assistants exist, what each is working in and whether one is
           already busy. Without this you dispatch into a pane that is mid-task
           and lose both jobs.</td>
         </tr>
         <tr>
-          <td>Send a brief to a specific agent</td>
+          <td>Send a brief to a specific assistant</td>
           <td>The core action. Addressed to one named seat, not broadcast.</td>
         </tr>
         <tr>
-          <td>Read what an agent actually printed</td>
+          <td>Read what an assistant actually printed</td>
           <td>Their terminal output, not their summary. This is how you catch an
-          agent that stopped early or hit an error it did not mention.</td>
+          assistant that stopped early or hit an error it did not mention.</td>
         </tr>
         <tr>
           <td>Wait for one to finish</td>
@@ -515,10 +515,10 @@
 
     <div class="trap">
       <span class="label">Trap: "finished" does not mean "done"</span>
-      Whatever status your tool reports, treat it as a rumour. An agent stopped
+      Whatever status your tool reports, treat it as a rumour. An assistant stopped
       at a permission prompt, waiting on a human, is usually reported as a
       settled state, so any "wait until finished" call returns and everything
-      looks complete. On tools that take the pane title from an agent's first
+      looks complete. On tools that take the pane title from an assistant's first
       prompt, that title then goes stale, so name your seats yourself.
     </div>
 
@@ -528,7 +528,7 @@
       not change, both in plain language.
     </p>
     <p>
-      The second half is the one to insist on. An agent reporting "all 12 rows
+      The second half is the one to insist on. An assistant reporting "all 12 rows
       updated" is telling you about the part it was thinking about, and the
       failure you care about is the row it was not thinking about. "Nothing else
       in the file moved" can be a good or bad thing depending on dependencies.
@@ -565,18 +565,18 @@
       you are willing to read at once at that model's price.
     </p>
 
-    <h2>9. Standing rules live where agents read them</h2>
+    <h2>9. Standing rules live where assistants read them</h2>
     <p>
       A rule stated once in chat is gone by the next session. A rule written in
       the wrong file is worse, because it looks enforced and is not. If a
       convention keeps getting violated, check whether it was ever written where
-      the agents actually load it and whether it was scoped too narrowly. A
+      the assistants actually load it and whether it was scoped too narrowly. A
       style rule filed under "commit messages" will be applied only to commit
       messages, no matter how many times you restate it.
     </p>
     <p>
       Fix it at the source: put it in the always-loaded rules file, state the
-      scope explicitly, then broadcast it once to every live agent. Also make
+      scope explicitly, then broadcast it once to every live assistant. Also make
       sure the rules file itself obeys the rule or it teaches the opposite.
     </p>
 
@@ -602,17 +602,17 @@
 
     <h2>11. Judgment stays human</h2>
     <p>
-      Agents are good at finding and typing. They are not the ones to decide
+      Assistants are good at finding and typing. They are not the ones to decide
       whether a change is worth making. In practice the line sits here:
     </p>
     <ul>
-      <li><strong>Agents may:</strong> add new content, fill gaps, write research,
+      <li><strong>Assistants may:</strong> add new content, fill gaps, write research,
       make changes that are additive and reversible.</li>
-      <li><strong>Agents may not:</strong> change live values that other things
+      <li><strong>Assistants may not:</strong> change live values that other things
       depend on, commit, push, bump versions or delete.</li>
     </ul>
     <p>
-      When an agent finds a real defect in live data, the correct output is a
+      When an assistant finds a real defect in live data, the correct output is a
       written case with evidence and a recommendation, not an edit. The human
       decides. This is also what keeps an unattended loop safe: it can work all
       night and still touch nothing irreversible.
@@ -640,12 +640,12 @@
     <ul>
       <li><strong>Nothing new goes straight into the product.</strong> Scaffold
       or worktree first, then port. Branches are for shipping, not for isolating
-      parallel agents.</li>
+      parallel assistants.</li>
       <li><strong>Make the lead write the brief on disk</strong> with exact
       paths, exact strings, the verify command and forbidden actions. A brief
       you cannot read is a brief you cannot hold anyone to.</li>
       <li><strong>One specialist per file.</strong> Parallel across territories
-      is fine. Two agents in one file is not.</li>
+      is fine. Two assistants in one file is not.</li>
       <li><strong>Ask for the diff, not the summary.</strong></li>
       <li><strong>Expect the run log to separate verified from not verified,</strong>
       and to name the platform or path nobody could test. A log that reports only
